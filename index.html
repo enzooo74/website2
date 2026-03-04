@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Prenses</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:pink;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+button{
+font-size:25px;
+padding:10px 20px;
+margin:5px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#mesaj{
+font-size:40px;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="kutu">
+
+<div style="font-size:80px;">🔒</div>
+
+<h2>Pembe Şifre</h2>
+
+<input id="sifre" type="password" style="font-size:25px; text-align:center;">
+
+<br><br>
+
+<button onclick="ekle(1)">1</button>
+<button onclick="ekle(2)">2</button>
+<button onclick="ekle(3)">3</button>
+<button onclick="ekle(4)">4</button>
+<button onclick="ekle(5)">5</button>
+<button onclick="ekle(6)">6</button>
+<button onclick="ekle(7)">7</button>
+<button onclick="ekle(8)">8</button>
+<button onclick="ekle(9)">9</button>
+
+<br><br>
+
+<button onclick="kontrol()">GİR</button>
+
+</div>
+
+<script>
+
+function ekle(s){
+document.getElementById("sifre").value += s
+}
+
+function kontrol(){
+
+var s = document.getElementById("sifre").value
+
+if(s == "74"){
+
+document.body.innerHTML="<h1 id='mesaj'>Hoş geldiniz prenses</h1>"
+
+setTimeout(function(){
+
+document.body.style.background="black"
+
+document.body.innerHTML="<button style='font-size:40px;background:red;color:white' onclick='bas()'>BAS</button>"
+
+document.body.style.display="flex"
+document.body.style.justifyContent="center"
+document.body.style.alignItems="center"
+
+},2000)
+
+}
+
+}
+
+function bas(){
+
+document.body.innerHTML="<h1 id='mesaj'></h1>"
+
+var text="ben hep senin yanındayım"
+
+var i=0
+
+var yaz=setInterval(function(){
+
+document.getElementById("mesaj").innerHTML += text[i]
+
+i++
+
+if(i==text.length){
+
+clearInterval(yaz)
+
+setTimeout(function(){
+
+document.body.innerHTML+="<br><br><button onclick='muzik()' style='background:red;color:white;font-size:25px'>MÜZİĞİ AÇ</button>"
+
+},1000)
+
+}
+
+},100)
+
+}
+
+function muzik(){
+
+window.open("https://www.youtube.com/watch?v=qU9mHegkTc4")
+
+}
+
+</script>
+
+</body>
+</html>
